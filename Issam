@@ -1,0 +1,17 @@
+terraform {
+  required_version = ">= 1.0.0"
+
+  cloud {
+    organization = "CR460-Issam"  # ton organisation Terraform Cloud
+    workspaces {
+      name = "CR460-25"           # le nom du workspace que tu veux créer
+    }
+  }
+}
+
+provider "random" {}
+
+resource "random_pet" "example" {
+  length    = 2
+  separator = "-"
+}
